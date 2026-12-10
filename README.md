@@ -1,148 +1,65 @@
-# Information 2026
+# The info 01
 
-2026年の情報収集・共有サイト
+2026年の展示会、決算、モータースポーツ情報をまとめた静的Webサイトです。
 
-## 📁 フォルダー構成
+## 構成
 
+```text
+The info 01/
+├── index.html                         # トップページ
+├── 01_Auto Show Info/                 # 展示会情報
+├── 02_Financial Results Info/          # 決算情報
+├── 03_Motorsport info/                 # モータースポーツ情報
+└── Example/                            # 共通サンプル
 ```
-Information 2026/
-├── index.html              # トップページ
-├── Auto_Show2026/          # 自動車ショー情報
-│   ├── EICMA2026/         # EICMA 2026
-│   └── Paris Motor Show2026/ # パリモーターショー 2026
-└── Example/               # サンプルページ
-```
 
-## 🚀 使い方
+主なページは各フォルダーの `index.html` です。イベントや決算期の詳細ページでは、同階層の `Document` フォルダーに置かれた `.txt` ファイルをページ内でプレビューします。
 
-### 1. HTTPサーバーの起動
+## 起動方法
 
-このサイトを閲覧するには、HTTPサーバーを起動する必要があります。
+このサイトはHTTPサーバー経由で開いてください。
 
-#### Pythonを使用する場合
-
-```bash
-cd "Information 2026"
+```powershell
+cd "C:\Users\j0113388\OneDrive - Honda\The info 01"
 python -m http.server 8080
 ```
 
-#### Node.jsを使用する場合
+ブラウザで次を開きます。
 
-```bash
-cd "Information 2026"
-npx http-server -p 8080
-```
+`http://localhost:8080/`
 
-### 2. ブラウザでアクセス
+## 共通デザイン
 
-サーバー起動後、以下のURLをブラウザで開いてください：
+- 黒いヘッダー、パンくず、カード（パレット）でページを構成します。
+- Auto Show Infoのイベント一覧は、左タイトル・中央ロゴ・右上説明文の3列ヘッダーです。
+- カードは最小幅240px、見出し領域の高さ140px、間隔16pxを標準とします。
+- すべてのページのフッターは、白背景・中央揃えの `Source: YouTube` に統一されています。
 
-**http://localhost:8080/**
+## ドキュメントを更新する方法
 
-## 📄 ページ構成
+1. 対象ページの `Document` フォルダーにある `.txt` ファイルを更新します。
+2. ファイル名を変更した場合は、対応する `index.html` の `iframe` の `src` も同じファイル名に更新します。
+3. ブラウザを再読み込みします。更新内容が表示されない場合は、`iframe` のURL末尾に更新時刻を示すクエリ（例：`?v=202612101530`）を付けるとキャッシュを回避できます。
 
-### トップページ（Information 2026）
-- Auto Show 2026とExampleへのリンク
-- 黒色ヘッダー、カードスタイルのタイル
-
-### Auto Show 2026
-- EICMA 2026、Paris Motor Show 2026、Exampleへのリンク
-- 各イベントのロゴ画像付きカード
-
-### EICMA 2026
-- 開催概要（TXTファイル）
-- HONDAプレカンレポート（PDF）
-- 各社プレカンレポート（PDF）
-- リンク集（PDF）
-- Honda01動画（MP4）
-- スクロールアニメーション対応
-- 全画面表示ボタン付き
-
-### Paris Motor Show 2026
-- 開催概要（TXTファイル）
-- 各社プレカンレポート（PDF）
-- メディア分析（PDF）
-- Xpeng Strategy（PDF）
-- リンク集（PDF）
-- スクロールアニメーション対応
-- 全画面表示ボタン付き
-
-## ✨ 機能
-
-- **スクロールアニメーション**: ページをスクロールすると要素がフェードイン
-- **レスポンシブデザイン**: PC、タブレット、スマホに対応
-- **PDFプレビュー**: ブラウザ内でPDFを表示
-- **全画面表示**: ドキュメントを新しいタブで全画面表示
-- **統一デザイン**: 全ページで黒色ヘッダーと統一されたスタイル
-
-## 🔧 ファイルの追加方法
-
-### 新しいPDFを追加する場合
-
-1. 該当するフォルダーの`Document`フォルダーにPDFを配置
-2. `index.html`を編集して、新しいセクションを追加
+例：
 
 ```html
-<section class="preview scroll-item">
-  <div class="preview-controls">
-    <span class="preview-title">新しいドキュメント</span>
-    <a href="Document/新しいファイル.pdf" target="_blank" class="preview-btn" style="text-decoration:none">全画面表示</a>
-  </div>
-  <div class="preview-content">
-    <embed src="Document/新しいファイル.pdf#view=FitH&toolbar=0&navpanes=0&scrollbar=1" type="application/pdf">
-  </div>
-  <div class="scroll-accent"></div>
-</section>
+<iframe
+  src="Document/01_開催概要.txt?v=202612101530"
+  title="開催概要"
+  sandbox="allow-same-origin">
+</iframe>
 ```
 
-### 新しいイベントページを追加する場合
+## 新しいページを追加する方法
 
-1. `Auto_Show2026`フォルダー内に新しいフォルダーを作成
-2. EICMA2026またはParis Motor Show2026の`index.html`をコピー
-3. タイトル、ロゴ、ドキュメントを変更
-4. `Auto_Show2026/index.html`にカードを追加
+1. 同じ種類の既存ページをコピーします。
+2. タイトル、パンくず、ロゴ画像、カードリンクを更新します。
+3. ドキュメントはページ内の `Document` フォルダーへ配置します。
+4. 親ページのカード一覧へリンクを追加します。
 
-## ⚠️ 注意事項
+## 注意事項
 
-- **必ずHTTPサーバー経由でアクセスしてください**
-  - ❌ `file://C:\...` で開くと、PDFが表示されません
-  - ✓ `http://localhost:8080/` で開く必要があります
-
-- **EdgeでPDFが表示されない場合**
-  - HTTPサーバーが起動しているか確認
-  - ブラウザをリロード（Ctrl+F5）
-
-- **ファイル名にスペースを含む場合**
-  - リンクが正しく動作しない可能性があります
-  - ファイル名はアンダースコア（_）を使用することを推奨
-
-## 📝 カスタマイズ
-
-### ヘッダーの色を変更
-
-各ページの`<style>`セクション内：
-
-```css
-.header{
-  background:linear-gradient(#171717,#0a0a0a); /* 黒色 */
-  /* または */
-  background:linear-gradient(135deg, #4a90e2 0%, #7cb8f7 100%); /* 青色 */
-}
-```
-
-### スクロールアニメーション速度を変更
-
-```css
-.scroll-item{
-  transition:opacity 0.8s ease-out, transform 0.8s ease-out;
-  /* 0.8s を変更 */
-}
-```
-
-## 📞 サポート
-
-問題や質問がある場合は、足立（KEN ADACHI）まで連絡してください。
-
----
-
-© 2026 Honda Motor Co., Ltd.
+- `file://` ではなく、必ず `http://localhost:8080/` で開いてください。
+- 日本語やスペースを含むファイル名は、HTMLの参照先と完全に一致させてください。
+- レイアウトを確認する際は、ブラウザを再読み込みしてください。
