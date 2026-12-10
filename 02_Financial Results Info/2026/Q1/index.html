@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ja">
 <head>
 <base target="_blank">
@@ -246,17 +246,6 @@ html,body{margin:0;padding:0;background:#fff;color:#222;font-family:Arial,"Yu Go
   overflow:hidden;
   text-overflow:ellipsis;
 }
-.document-link{
-  flex-shrink:0;
-  padding:4px 12px;
-  border:1px solid #bbb;
-  border-radius:3px;
-  background:#fff;
-  color:#333;
-  font-size:11px;
-  text-decoration:none;
-}
-.document-link:hover{background:#e8e8e8;border-color:#888}
 .document-content{flex:1;min-height:0}
 .document-content iframe{display:block;width:100%;height:100%;border:0;background:#fff}
 
@@ -305,6 +294,8 @@ html,body{margin:0;padding:0;background:#fff;color:#222;font-family:Arial,"Yu Go
 .grid .scroll-item:nth-child(4){transition-delay:0.4s}
 .grid .scroll-item:nth-child(5){transition-delay:0.5s}
 .grid .scroll-item:nth-child(6){transition-delay:0.6s}
+/* ===== Unified source footer ===== */
+.footer{width:100%;margin:60px 0 0;background:#fff;border-top:1px solid #ddd;padding:20px 40px;text-align:center;color:#999;font-size:12px}
 </style>
 </head>
 <body>
@@ -329,30 +320,27 @@ html,body{margin:0;padding:0;background:#fff;color:#222;font-family:Arial,"Yu Go
     <section class="document-preview">
       <div class="document-controls">
         <span class="document-title">自動車二輪各社 決算説明会動画要約</span>
-        <a href="Document/01_自動車二輪各社_決算説明会動画要約_20216年Q1.txt" target="_blank" class="document-link">全画面表示</a>
       </div>
       <div class="document-content">
-        <iframe src="Document/01_自動車二輪各社_決算説明会動画要約_20216年Q1.txt" title="自動車二輪各社 決算説明会動画要約" sandbox="allow-same-origin"></iframe>
+        <iframe src="Document/01_自動車二輪各社_決算説明会動画要約_20216年Q1.txt?v=202612101510" title="自動車二輪各社 決算説明会動画要約" sandbox="allow-same-origin"></iframe>
       </div>
     </section>
 
     <section class="document-preview">
       <div class="document-controls">
         <span class="document-title">日米中メーカー 決算要約</span>
-        <a href="Document/02_日米中メーカー 決算要約_2026年Q1.txt" target="_blank" class="document-link">全画面表示</a>
       </div>
       <div class="document-content">
-        <iframe src="Document/02_日米中メーカー 決算要約_2026年Q1.txt" title="日米中メーカー 決算要約" sandbox="allow-same-origin"></iframe>
+        <iframe src="Document/02_日米中メーカー 決算要約_2026年Q1.txt?v=202612101510" title="日米中メーカー 決算要約" sandbox="allow-same-origin"></iframe>
       </div>
     </section>
 
     <section class="document-preview">
       <div class="document-controls">
         <span class="document-title">中国EV販売レポート（2026年8月）</span>
-        <a href="Document/03_china_ev_sales_report_202608.txt" target="_blank" class="document-link">全画面表示</a>
       </div>
       <div class="document-content">
-        <iframe src="Document/03_china_ev_sales_report_202608.txt" title="中国EV販売レポート" sandbox="allow-same-origin"></iframe>
+        <iframe src="Document/03_china_ev_sales_report_202608.txt?v=202612101511" title="中国EV販売レポート" sandbox="allow-same-origin"></iframe>
       </div>
     </section>
   </div>
@@ -463,5 +451,9 @@ function resetZoom(button) {
 
 </script>
 
+
+<footer class="footer">
+  Source: YouTube
+</footer>
 </body>
 </html>
